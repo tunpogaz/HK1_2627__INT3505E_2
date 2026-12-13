@@ -1,10 +1,9 @@
 # Week 13 - Lab 3: Middleware Flask đo calls, latency và MAU
 
-Triển khai Lab 3 của Buổi 13: middleware `before_request` / `after_request` ghi nhận sự kiện gọi API vào SQLite qua SQLAlchemy và cung cấp endpoint xem chỉ số.
-
-- `install_analytics(app, db)` trong `analytics.py` đo thời gian xử lý mỗi request, ghi `customer_id` (lấy từ header `X-Customer-Id`, mặc định `"anon"`), `endpoint`, `status`, `latency_ms` và `created_at` vào bảng `api_events`
+- `install_analytics` trong `analytics.py` đo thời gian xử lý từng request qua `before_request` và `after_request`
+- Ghi `customer_id` từ header `X-Customer-Id` hoặc `"anon"` nếu thiếu, cùng `endpoint`, `status`, `latency_ms` và `created_at` vào bảng `api_events` trên SQLite qua SQLAlchemy
 - Bỏ qua các đường dẫn nội bộ `/health`, `/admin` và `/api/v1/admin`
-- `GET /api/v1/admin/metrics` trả số lượt gọi trong ngày (`today_calls`) và số khách hàng duy nhất trong 30 ngày gần nhất (`api_mau_30d`) theo giờ UTC
+- `GET /api/v1/admin/metrics` trả `today_calls` trong ngày và `api_mau_30d` trong 30 ngày gần nhất theo giờ UTC
 
 ## Chạy API
 
